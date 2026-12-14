@@ -1,3 +1,4 @@
+blablablbalbloa 
 #!/usr/bin/env python
 """Validation: automatic tests + simulation study with known parameters.  python run_validation.py [--n-sim 20] [--include-slow]"""
 import argparse
@@ -36,7 +37,7 @@ def run_tests(include_slow: bool, out: Path) -> pd.DataFrame:
     df = pd.DataFrame(rows)
     df.attrs["seconds"] = time.time() - t0
     return df
-
+bahauauauaua
 
 def cells_template(years=(1995, 2024), scale=1.0):
     rows = []
@@ -97,6 +98,7 @@ def main():
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--include-slow", action="store_true")
     ap.add_argument("--out", default="output/validation")
+    zhzhzhzhzhzhzhzh
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -139,3 +141,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
