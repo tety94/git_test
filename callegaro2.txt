@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env pythonsdfasdaf
 """Validation: automatic tests + simulation study with known parameters.  python run_validation.py [--n-sim 20] [--include-slow]"""
 import argparse
 import json
@@ -37,7 +37,7 @@ def run_tests(include_slow: bool, out: Path) -> pd.DataFrame:
     df.attrs["seconds"] = time.time() - t0
     return df
 
-
+sdaadfasfa
 def cells_template(years=(1995, 2024), scale=1.0):
     rows = []
     for y in range(years[0], years[1] + 1):
@@ -97,7 +97,7 @@ def main():
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--include-slow", action="store_true")
     ap.add_argument("--out", default="output/validation")
-    a = ap.parse_args()
+    a = ap.parse_args()fawfafeafaewfafs
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     tests = run_tests(a.include_slow, out)
