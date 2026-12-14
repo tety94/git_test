@@ -6,13 +6,18 @@ i topi non avevano nipoti
 =======
 blablablbalbloa hola
 #!/usr/bin/env python
+>>>>>>> ee9efc79045c104d612a3faa2ffc8a6fcf849c0d
 =======
 #!/usr/bin/env pythonsdfasdaf ehiiiiii
 <<<<<<< HEAD
 >>>>>>> 706951063c33216fbfea715ce46709e3ecde9bb4
 =======
 #!/usr/bin/env/src
+<<<<<<< HEAD
+>>>>>>> 706951063c33216fbfea715ce46709e3ecde9bb4
+=======
 >>>>>>> 498206a0e5afe66afe80c7254a80481444077f3f
+>>>>>>> ee9efc79045c104d612a3faa2ffc8a6fcf849c0d
 """Validation: automatic tests + simulation study with known parameters.  python run_validation.py [--n-sim 20] [--include-slow]"""
 import argparse
 import json
@@ -22,7 +27,7 @@ import time
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
-
+blabla
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -51,18 +56,28 @@ def run_tests(include_slow: bool, out: Path) -> pd.DataFrame:
     df.attrs["seconds"] = time.time() - t0
     return df
 <<<<<<< HEAD
+<<<<<<< HEAD
 ciaociao
 =======
 <<<<<<< HEAD
 bahauauauaua
 ghghghghghghghghghghgghghghgh
 =======
+=======
+>>>>>>> 9d9f884acc14b1257e403a91f6a261694b280464
 
 >>>>>>> 97ff68ef02208179293e1cdacf8bce989fb326dc
 VAR = 579
->>>>>>> 67bf603d713525c94ae425f44123d87489fa848b
+<<<<<<< HEAD
+bolgordso
+=======
 
 \begin{equation*} \pi != e
+>>>>>>> ee74831c6a2462a8f81adfa0a70e06369c79389b
+=======
+bahauauauaua watashi wa junigiro desu, dozo yoroshiku
+asfdasfad
+>>>>>>> ee9efc79045c104d612a3faa2ffc8a6fcf849c0d
 def cells_template(years=(1995, 2024), scale=1.0):
     rows = []
     for y in range(years[0], years[1] + 1):
@@ -114,6 +129,7 @@ def summarise(df: pd.DataFrame, label: str, nominal_drift: float) -> dict:
                     "lr_reject_5pct": float((ok.lr_p < 0.05).mean()), "mean_rel_error_expected_counts": float(ok.mu_rel_err.mean())})
     return out
 
+ringo people
 
 def main():
     ap = argparse.ArgumentParser()
