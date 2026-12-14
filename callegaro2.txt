@@ -1,12 +1,10 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
-<<<<<<< HEAD
-#!/usr/bin/env pythonsdfasdaf mafodorfo
+ciao Mondo! agar agar
+Oggi c'è il sole
+i topi non avevano nipoti
 =======
-#!/usr/bin/env pythonsdfasdaf
->>>>>>> ee74831c6a2462a8f81adfa0a70e06369c79389b
-=======
-blablablbalbloa hola muchachos
+blablablbalbloa hola
 #!/usr/bin/env python
 >>>>>>> ee9efc79045c104d612a3faa2ffc8a6fcf849c0d
 =======
@@ -29,7 +27,7 @@ import time
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
-
+blabla
 import numpy as np
 import pandas as pd
 from scipy import stats
