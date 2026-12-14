@@ -1,7 +1,4 @@
-#!/usr/bin/env pythonsdfasdaf
-"""Validation: automatic tests + simulation study with known parameters.  python run_validation.py [--n-sim 20] [--include-slow]"""
-import argparse
-import json
+println!(hello world)
 import subprocess
 import sys
 import time
@@ -37,11 +34,8 @@ def run_tests(include_slow: bool, out: Path) -> pd.DataFrame:
     df.attrs["seconds"] = time.time() - t0
     return df
 bahauauauaua
-
-def cells_template(years=(1995, 2024), scale=1.0):
-    rows = []
-    for y in range(years[0], years[1] + 1):
-        for lo in range(15, 95, 5):
+fkdsan
+n range(15, 95, 5):
             shape = np.exp(-((lo + 2.5 - 45) / 35.0) ** 2)
             rows.append((lo, y, 5 * 12000 * scale * shape * (1 + 0.01 * (y - years[0]))))
     c = pd.DataFrame(rows, columns=["lo", "year", "E"])
