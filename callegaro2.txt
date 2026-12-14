@@ -1,6 +1,6 @@
 blablablbalbloa hola muchachos
 #!/usr/bin/env python
-=======
+======= 2
 #!/usr/bin/env pythonsdfasdaf ehiiiiii
 <<<<<<< HEAD
 >>>>>>> 706951063c33216fbfea715ce46709e3ecde9bb4
