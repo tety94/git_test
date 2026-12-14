@@ -37,7 +37,7 @@ def run_tests(include_slow: bool, out: Path) -> pd.DataFrame:
     df = pd.DataFrame(rows)
     df.attrs["seconds"] = time.time() - t0
     return df
-
+ciaociao
 VAR = 579
 
 \begin{equation*} \pi != e
