@@ -6,6 +6,7 @@
 >>>>>>> ee74831c6a2462a8f81adfa0a70e06369c79389b
 =======
 #!/usr/bin/env pythonsdfasdaf ehiiiiii
+#!/usr/bin/env/src
 >>>>>>> 706951063c33216fbfea715ce46709e3ecde9bb4
 """Validation: automatic tests + simulation study with known parameters.  python run_validation.py [--n-sim 20] [--include-slow]"""
 import argparse
@@ -44,7 +45,8 @@ def run_tests(include_slow: bool, out: Path) -> pd.DataFrame:
     df = pd.DataFrame(rows)
     df.attrs["seconds"] = time.time() - t0
     return df
-bahauauauaua
+
+VAR = 579
 <<<<<<< HEAD
 bolgordso
 =======
