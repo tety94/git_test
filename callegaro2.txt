@@ -37,11 +37,8 @@ def run_tests(include_slow: bool, out: Path) -> pd.DataFrame:
     df.attrs["seconds"] = time.time() - t0
     return df
 bahauauauaua
-<<<<<<< HEAD
 abcdhui
-=======
 
->>>>>>> f93ffd3076ae377bf14be9ee6b7373822402b543
 def cells_template(years=(1995, 2024), scale=1.0):
     rows = []
     for y in range(years[0], years[1] + 1):
