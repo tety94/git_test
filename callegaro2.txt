@@ -1,4 +1,4 @@
-blablablbalbloa 
+blablablbalbloa hola muchachos
 #!/usr/bin/env python
 """Validation: automatic tests + simulation study with known parameters.  python run_validation.py [--n-sim 20] [--include-slow]"""
 import argparse
@@ -90,6 +90,7 @@ def summarise(df: pd.DataFrame, label: str, nominal_drift: float) -> dict:
                     "lr_reject_5pct": float((ok.lr_p < 0.05).mean()), "mean_rel_error_expected_counts": float(ok.mu_rel_err.mean())})
     return out
 
+ringo people
 
 def main():
     ap = argparse.ArgumentParser()
