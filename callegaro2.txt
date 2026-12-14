@@ -1,5 +1,4 @@
-println!(hello world)
-import subprocess
+asdk
 import sys
 import time
 import xml.etree.ElementTree as ET
