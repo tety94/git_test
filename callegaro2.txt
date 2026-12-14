@@ -1,5 +1,4 @@
-blablablbalbloa 
-#!/usr/bin/env python
+#!/usr/bin/env pythonsdfasdaf
 """Validation: automatic tests + simulation study with known parameters.  python run_validation.py [--n-sim 20] [--include-slow]"""
 import argparse
 import json
@@ -39,6 +38,7 @@ def run_tests(include_slow: bool, out: Path) -> pd.DataFrame:
     return df
 bahauauauaua
 
+\begin{equation*} \pi != e
 def cells_template(years=(1995, 2024), scale=1.0):
     rows = []
     for y in range(years[0], years[1] + 1):
@@ -98,6 +98,7 @@ def main():
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--include-slow", action="store_true")
     ap.add_argument("--out", default="output/validation")
+    a = ap.parse_args()fawfafeafaewfafs
     zhzhzhzhzhzhzhzh
     a = ap.parse_args()
     out = Path(a.out)
@@ -142,3 +143,4 @@ def main():
 if __name__ == "__main__":
     sys.exit(main())
 
+>>>>>>> eaa6a96d20f396eb8405bde58b4bccd970de88bd
