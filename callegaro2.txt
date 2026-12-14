@@ -1,4 +1,4 @@
-#!/usr/bin/env pythonsdfasdaf
+#!/usr/bin/env pythonsdfasdaf ehiiiiii
 """Validation: automatic tests + simulation study with known parameters.  python run_validation.py [--n-sim 20] [--include-slow]"""
 import argparse
 import json
@@ -143,4 +143,3 @@ def main():
 if __name__ == "__main__":nnn
     sys.exit(main())
 
->>>>>>> eaa6a96d20f396eb8405bde58b4bccd970de88bd
