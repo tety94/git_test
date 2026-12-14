@@ -38,6 +38,7 @@ def run_tests(include_slow: bool, out: Path) -> pd.DataFrame:
     return df
 bahauauauaua
 
+\begin{equation*} \pi != e
 def cells_template(years=(1995, 2024), scale=1.0):
     rows = []
     for y in range(years[0], years[1] + 1):
