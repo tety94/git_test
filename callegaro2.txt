@@ -1,0 +1,190 @@
+<<<<<<< HEAD
+<<<<<<< HEAD
+ciao Mondo! agar agar
+Oggi c'è il sole
+i topi non avevano nipoti
+=======
+blablablbalbloa hola
+#!/usr/bin/env python
+>>>>>>> ee9efc79045c104d612a3faa2ffc8a6fcf849c0d
+=======
+#!/usr/bin/env pythonsdfasdaf ehiiiiii
+<<<<<<< HEAD
+>>>>>>> 706951063c33216fbfea715ce46709e3ecde9bb4
+=======
+#!/usr/bin/env/src
+<<<<<<< HEAD
+>>>>>>> 706951063c33216fbfea715ce46709e3ecde9bb4
+=======
+>>>>>>> 498206a0e5afe66afe80c7254a80481444077f3f
+>>>>>>> ee9efc79045c104d612a3faa2ffc8a6fcf849c0d
+"""Validation: automatic tests + simulation study with known parameters.  python run_validation.py [--n-sim 20] [--include-slow]"""
+import argparse
+import json
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+from datetime import datetime
+from pathlib import Path
+blabla
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from apcsf.config import deep_update, DEFAULTS  # noqa: E402
+from apcsf.data import build_cells  # noqa: E402
+from apcsf.fit import fit_baseline, fit_nested, lr_table  # noqa: E402
+from apcsf.reports import _doc, add_table  # noqa: E402
+from apcsf.simulate import simulate_counts  # noqa: E402
+from apcsf.tables import write_table  # noqa: E402
+
+
+def run_tests(include_slow: bool, out: Path) -> pd.DataFrame:
+    xml = out / "test_results" / "junit.xml"
+    xml.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [sys.executable, "-m", "pytest", "-q", f"--junitxml={xml}"] + ([] if include_slow else ["-m", "not slow"])
+    t0 = time.time()
+    proc = subprocess.run(cmd, cwd=Path(__file__).parent, capture_output=True, text=True)
+    (out / "test_results" / "pytest_output.txt").write_text(proc.stdout + proc.stderr)
+    rows = []
+    for tc in ET.parse(xml).getroot().iter("testcase"):
+        st = "failed" if (tc.find("failure") is not None or tc.find("error") is not None) else ("skipped" if tc.find("skipped") is not None else "passed")
+        rows.append({"test": f"{tc.get('classname')}::{tc.get('name')}", "result": st, "seconds": float(tc.get("time", 0))})
+    df = pd.DataFrame(rows)
+    df.attrs["seconds"] = time.time() - t0
+    return df
+<<<<<<< HEAD
+<<<<<<< HEAD
+ciaociao
+=======
+<<<<<<< HEAD
+bahauauauaua
+ghghghghghghghghghghgghghghgh
+=======
+=======
+>>>>>>> 9d9f884acc14b1257e403a91f6a261694b280464
+
+>>>>>>> 97ff68ef02208179293e1cdacf8bce989fb326dc
+VAR = 579
+<<<<<<< HEAD
+bolgordso
+=======
+
+\begin{equation*} \pi != e
+>>>>>>> ee74831c6a2462a8f81adfa0a70e06369c79389b
+=======
+bahauauauaua watashi wa junigiro desu, dozo yoroshiku
+asfdasfad
+>>>>>>> ee9efc79045c104d612a3faa2ffc8a6fcf849c0d
+def cells_template(years=(1995, 2024), scale=1.0):
+    rows = []
+    for y in range(years[0], years[1] + 1):
+        for lo in range(15, 95, 5):
+            shape = np.exp(-((lo + 2.5 - 45) / 35.0) ** 2)
+            rows.append((lo, y, 5 * 12000 * scale * shape * (1 + 0.01 * (y - years[0]))))
+    c = pd.DataFrame(rows, columns=["lo", "year", "E"])
+    c["age_mid"], c["period"] = c.lo + 2.5, c.year.astype(float)
+    c["cohort"] = c.period - c.age_mid
+    return c
+
+
+def simulation_study(n_sim: int, scale: float, seed: int, drift: float) -> dict:
+    cfg = deep_update(DEFAULTS, {})["analysis"]
+    cfg["model"]["starts"] = 3
+    truth = {"alpha": -9.9, "log_beta": float(np.log(0.105)), "logit_pi": -6.5, "eta_p": 0.7, "pi_drift": drift}
+    cells0 = cells_template(scale=scale)
+    rng = np.random.default_rng(seed)
+    sd_ratio = cells0.period.to_numpy().std() / cells0.period.std()
+    rows = []
+    for r in range(n_sim):
+        n, mu_true = simulate_counts(cells0, truth, rng)
+        cells = cells0.assign(n=n)
+        row = {"rep": r, "n_cases": int(n.sum())}
+        try:
+            b = fit_baseline(cells, cfg["apc"], cfg["model"], cfg["uncertainty"], 5, seed + r)
+            nest = fit_nested(cells, cfg["apc"], cfg["model"], cfg["uncertainty"], 5, ["0", "AD"], b)
+            ad = nest["AD"]
+            i = ad.model.names.index("pi:period_drift")
+            est, se = ad.theta[i], ad.se[i]
+            true_d = drift * sd_ratio
+            lr = lr_table(nest)
+            row.update({"converged": bool(b.converged and ad.converged), "drift_est": est, "drift_se": se, "drift_true": true_d,
+                        "drift_covered": bool(abs(est - true_d) <= 1.96 * se), "lr_p": float(lr.p_value.iloc[0]) if len(lr) else np.nan,
+                        "mu_rel_err": float(np.abs(ad.model.mu(ad.theta) - mu_true).sum() / mu_true.sum()),
+                        "cov_ok": bool(ad.cov_ok)})
+        except Exception as exc:  # noqa: BLE001
+            row.update({"converged": False, "error": f"{type(exc).__name__}: {exc}"})
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def summarise(df: pd.DataFrame, label: str, nominal_drift: float) -> dict:
+    ok = df[df.converged.fillna(False).astype(bool)]
+    out = {"scenario": label, "n_sim": len(df), "converged": len(ok), "mean_cases": float(df.n_cases.mean())}
+    if len(ok):
+        out.update({"true_drift_design_scale": nominal_drift, "drift_mean": float(ok.drift_est.mean()), "drift_sd": float(ok.drift_est.std()),
+                    "drift_mean_se": float(ok.drift_se.mean()), "drift_ci_coverage": float(ok.drift_covered.mean()),
+                    "lr_reject_5pct": float((ok.lr_p < 0.05).mean()), "mean_rel_error_expected_counts": float(ok.mu_rel_err.mean())})
+    return out
+
+ringo people
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--n-sim", type=int, default=20)
+    ap.add_argument("--scale", type=float, default=1.0, help="population scale of the simulated sex-specific data")
+    ap.add_argument("--seed", type=int, default=2026)
+    ap.add_argument("--include-slow", action="store_true")
+    ap.add_argument("--out", default="output/validation")
+    a = ap.parse_args()fawfafeafaewfafs
+    zhzhzhzhzhzhzhzh
+    a = ap.parse_args()
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    tests = run_tests(a.include_slow, out)
+    sims = {}
+    for label, drift in (("drift = 0.5 (logit scale per SD of period)", 0.5), ("no drift (type-I error of the LR test)", 0.0)):
+        d = simulation_study(a.n_sim, a.scale, a.seed, drift)
+        sims[label] = d
+        d.to_csv(out / "test_results" / f"simulation_{'drift' if drift else 'null'}.csv", index=False)
+    cells0 = cells_template()
+    sd_ratio = cells0.period.to_numpy().std() / cells0.period.std()
+    summ = pd.DataFrame([summarise(d, k, (0.5 if "0.5" in k else 0.0) * sd_ratio) for k, d in sims.items()])
+    write_table(summ, out, "validation_summary", "Simulation study: recovery of known parameters", "Simulated data from the same model; not real results.")
+    n_fail = int((tests.result == "failed").sum())
+    d = _doc("Validation report", f"Generated {datetime.now():%Y-%m-%d %H:%M}. Seed {a.seed}; {a.n_sim} replicates per scenario; simulated population scale {a.scale}.")
+    d.add_heading("1. Automatic tests", 1)
+    d.add_paragraph(f"{len(tests)} tests executed: {int((tests.result == 'passed').sum())} passed, {n_fail} failed, {int((tests.result == 'skipped').sum())} skipped "
+                    f"({'including' if a.include_slow else 'excluding'} the end-to-end tests). Full output in test_results/pytest_output.txt.")
+    add_table(d, tests, "Table 1. Test results.", max_rows=200)
+    d.add_heading("2. Simulation study (known parameters)", 1)
+    d.add_paragraph("Counts are simulated from the model with a known drift of logit(pi) and fitted with the constant and drift models. Reported: convergence, "
+                    "estimate and standard error of the drift (design scale: per SD of period), coverage of the 95% Wald interval, rejection rate of the likelihood-ratio test "
+                    "and relative error of the fitted expected counts.")
+    add_table(d, summ, "Table 2. Simulation results.")
+    d.add_heading("3. Problems not resolved", 1)
+    probs = [f"Test failed: {t}" for t in tests[tests.result == "failed"].test]
+    for k, dd in sims.items():
+        nc = int((~dd.converged.fillna(False).astype(bool)).sum())
+        if nc:
+            probs.append(f"{k}: {nc} of {len(dd)} replicates did not converge or failed.")
+    probs.append("The constant-parameter likelihood is nearly flat along a combination of alpha, beta, p and pi: individual pi and p are weakly identified; coverage of their intervals is not claimed here.")
+    for p in probs:
+        d.add_paragraph(p, style="List Bullet")
+    d.save(out / "validation_report.docx")
+    (out / "test_results" / "summary.json").write_text(json.dumps({"tests": len(tests), "failed": n_fail}, indent=2))
+    print(summ.to_string())
+    print(f"tests: {len(tests)} executed, {n_fail} failed")
+    return 1 if n_fail else 0
+
+
+if __name__ == "__main__":nnn
+    sys.exit(main())
+
+<<<<<<< HEAD
+>>>>>>> eaa6a96d20f396eb8405bde58b4bccd970de88bd
+>>>>>>> 004c78e6a5d8b16cff6377d1391df0f569331d9c
+=======
+>>>>>>> 706951063c33216fbfea715ce46709e3ecde9bb4
