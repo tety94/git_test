@@ -1,4 +1,5 @@
 #!/usr/bin/env pythonsdfasdaf ehiiiiii
+#!/usr/bin/env/src
 """Validation: automatic tests + simulation study with known parameters.  python run_validation.py [--n-sim 20] [--include-slow]"""
 import argparse
 import json
@@ -36,7 +37,8 @@ def run_tests(include_slow: bool, out: Path) -> pd.DataFrame:
     df = pd.DataFrame(rows)
     df.attrs["seconds"] = time.time() - t0
     return df
-bahauauauaua
+
+VAR = 579
 
 \begin{equation*} \pi != e
 def cells_template(years=(1995, 2024), scale=1.0):
