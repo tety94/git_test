@@ -39,6 +39,7 @@ def run_tests(include_slow: bool, out: Path) -> pd.DataFrame:
 
 VAR = 579
 
+\begin{equation*} \pi != e
 def cells_template(years=(1995, 2024), scale=1.0):
     rows = []
     for y in range(years[0], years[1] + 1):
@@ -143,3 +144,4 @@ def main():
 if __name__ == "__main__":
     sys.exit(main())
 
+>>>>>>> eaa6a96d20f396eb8405bde58b4bccd970de88bd
