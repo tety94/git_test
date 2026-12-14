@@ -1,5 +1,6 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 #!/usr/bin/env 
 =======
 #!/usr/bin/env pythonsdfasdaf ehiiiiii
@@ -11,6 +12,9 @@ Oggi c'è il sole
 i topi non avevano nipoti
 =======
 blablablbalbloa hola
+=======
+blablablbalbloa hola muchachos
+>>>>>>> ee9efc79045c104d612a3faa2ffc8a6fcf849c0d
 #!/usr/bin/env python
 =======
 #!/usr/bin/env pythonsdfasdaf ehiiiiii
@@ -57,15 +61,8 @@ def run_tests(include_slow: bool, out: Path) -> pd.DataFrame:
     df = pd.DataFrame(rows)
     df.attrs["seconds"] = time.time() - t0
     return df
-<<<<<<< HEAD
-bahauauauaua
-ghghghghghghghghghghgghghghgh
-=======
-
-VAR = 579
->>>>>>> 67bf603d713525c94ae425f44123d87489fa848b
-
-\begin{equation*} \pi != e
+bahauauauaua watashi wa junigiro desu, dozo yoroshiku
+asfdasfad
 def cells_template(years=(1995, 2024), scale=1.0):
     rows = []
     for y in range(years[0], years[1] + 1):
@@ -117,6 +114,7 @@ def summarise(df: pd.DataFrame, label: str, nominal_drift: float) -> dict:
                     "lr_reject_5pct": float((ok.lr_p < 0.05).mean()), "mean_rel_error_expected_counts": float(ok.mu_rel_err.mean())})
     return out
 
+ringo people
 
 def main():
     ap = argparse.ArgumentParser()
