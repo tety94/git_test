@@ -1,4 +1,4 @@
-blablablbalbloa 
+blablablbalbloa ciao
 #!/usr/bin/env python
 """Validation: automatic tests + simulation study with known parameters.  python run_validation.py [--n-sim 20] [--include-slow]"""
 import argparse
