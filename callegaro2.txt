@@ -36,8 +36,8 @@ def run_tests(include_slow: bool, out: Path) -> pd.DataFrame:
     df = pd.DataFrame(rows)
     df.attrs["seconds"] = time.time() - t0
     return df
+bahauauauaua
 
-sdaadfasfa
 def cells_template(years=(1995, 2024), scale=1.0):
     rows = []
     for y in range(years[0], years[1] + 1):
@@ -98,6 +98,8 @@ def main():
     ap.add_argument("--include-slow", action="store_true")
     ap.add_argument("--out", default="output/validation")
     a = ap.parse_args()fawfafeafaewfafs
+    zhzhzhzhzhzhzhzh
+    a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     tests = run_tests(a.include_slow, out)
@@ -139,3 +141,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
