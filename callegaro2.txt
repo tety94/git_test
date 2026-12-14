@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 #!/usr/bin/env pythonsdfasdaf mafodorfo
+=======
+#!/usr/bin/env pythonsdfasdaf
+>>>>>>> ee74831c6a2462a8f81adfa0a70e06369c79389b
 """Validation: automatic tests + simulation study with known parameters.  python run_validation.py [--n-sim 20] [--include-slow]"""
 import argparse
 import json
@@ -37,7 +41,12 @@ def run_tests(include_slow: bool, out: Path) -> pd.DataFrame:
     df.attrs["seconds"] = time.time() - t0
     return df
 bahauauauaua
+<<<<<<< HEAD
 bolgordso
+=======
+
+\begin{equation*} \pi != e
+>>>>>>> ee74831c6a2462a8f81adfa0a70e06369c79389b
 def cells_template(years=(1995, 2024), scale=1.0):
     rows = []
     for y in range(years[0], years[1] + 1):
@@ -142,3 +151,4 @@ def main():
 if __name__ == "__main__":
     sys.exit(main())
 
+>>>>>>> eaa6a96d20f396eb8405bde58b4bccd970de88bd
