@@ -140,7 +140,7 @@ def main():
     return 1 if n_fail else 0
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":nnn
     sys.exit(main())
 
 >>>>>>> eaa6a96d20f396eb8405bde58b4bccd970de88bd
