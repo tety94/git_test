@@ -1,4 +1,18 @@
-#!/usr/bin/env pythonsdfasdaf
+<<<<<<< HEAD
+<<<<<<< HEAD
+ciao Mondo! agar agar
+Oggi c'è il sole
+i topi non avevano nipoti
+=======
+blablablbalbloa hola
+#!/usr/bin/env python
+=======
+#!/usr/bin/env pythonsdfasdaf ehiiiiii
+<<<<<<< HEAD
+>>>>>>> 706951063c33216fbfea715ce46709e3ecde9bb4
+=======
+#!/usr/bin/env/src
+>>>>>>> 498206a0e5afe66afe80c7254a80481444077f3f
 """Validation: automatic tests + simulation study with known parameters.  python run_validation.py [--n-sim 20] [--include-slow]"""
 import argparse
 import json
@@ -36,7 +50,8 @@ def run_tests(include_slow: bool, out: Path) -> pd.DataFrame:
     df = pd.DataFrame(rows)
     df.attrs["seconds"] = time.time() - t0
     return df
-bahauauauaua
+
+VAR = 579
 
 \begin{equation*} \pi != e
 def cells_template(years=(1995, 2024), scale=1.0):
@@ -140,7 +155,11 @@ def main():
     return 1 if n_fail else 0
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":nnn
     sys.exit(main())
 
+<<<<<<< HEAD
 >>>>>>> eaa6a96d20f396eb8405bde58b4bccd970de88bd
+>>>>>>> 004c78e6a5d8b16cff6377d1391df0f569331d9c
+=======
+>>>>>>> 706951063c33216fbfea715ce46709e3ecde9bb4
